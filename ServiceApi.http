@@ -1,0 +1,16 @@
+@ServiceApiSqlServer_HostAddress = http://localhost:5066
+
+GET {{ServiceApiSqlServer_HostAddress}}/api/clients
+Accept: application/json
+
+###
+GET {{ServiceApiSqlServer_HostAddress}}/api/services
+Accept: application/json
+
+###
+GET {{ServiceApiSqlServer_HostAddress}}/api/masters
+Accept: application/json
+
+###
+GET {{ServiceApiSqlServer_HostAddress}}/api/appointments
+Accept: application/json
