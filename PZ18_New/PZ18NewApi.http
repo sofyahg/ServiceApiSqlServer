@@ -1,0 +1,8 @@
+@PZ18NewApi_HostAddress = http://localhost:5128
+
+GET {{PZ18NewApi_HostAddress}}/api/clients
+Accept: application/json
+
+###
+GET {{PZ18NewApi_HostAddress}}/api/appointments
+Accept: application/json

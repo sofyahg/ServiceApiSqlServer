@@ -1,0 +1,23 @@
+using Microsoft.EntityFrameworkCore;
+using ServiceApi;
+using ServiceApi.Dtos;
+using ServiceApi.Infrastructure;
+using ServiceApi.Services;
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
+builder.Services.AddScoped<ICrudService<ClientDto,ClientInput>,ClientService>();
+builder.Services.AddScoped<ICrudService<ServiceDto,ServiceInput>,ServiceService>();
+builder.Services.AddScoped<ICrudService<MasterDto,MasterInput>,MasterService>();
+builder.Services.AddScoped<ICrudService<AppointmentDto,AppointmentInput>,AppointmentService>();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+app.UseMiddleware<ExceptionMiddleware>();
+app.UseSwagger(); app.UseSwaggerUI();
+app.UseDefaultFiles(); app.UseStaticFiles();
+app.MapControllers();
+app.Run();
