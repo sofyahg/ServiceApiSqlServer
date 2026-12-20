@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 namespace ServiceApi;
-public class Client { public int Id {get;set;} public string Name {get;set;} = ""; public string Phone {get;set;} = ""; }
-public class Service { public int Id {get;set;} public string Name {get;set;} = ""; public decimal Price {get;set;} public int DurationMinutes {get;set;} }
-public class Master { public int Id {get;set;} public string Name {get;set;} = ""; public string Specialization {get;set;} = ""; }
-public class Appointment { public int Id {get;set;} public int ClientId {get;set;} public Client Client {get;set;} = null!; public int ServiceId {get;set;} public Service Service {get;set;} = null!; public int MasterId {get;set;} public Master Master {get;set;} = null!; public DateTime StartAt {get;set;} public string Status {get;set;} = ""; }
+public interface IEntity { int Id { get; set; } }
+public class Client : IEntity { public int Id {get;set;} public string Name {get;set;} = ""; public string Phone {get;set;} = ""; }
+public class Service : IEntity { public int Id {get;set;} public string Name {get;set;} = ""; public decimal Price {get;set;} public int DurationMinutes {get;set;} }
+public class Master : IEntity { public int Id {get;set;} public string Name {get;set;} = ""; public string Specialization {get;set;} = ""; }
+public class Appointment : IEntity { public int Id {get;set;} public int ClientId {get;set;} public Client Client {get;set;} = null!; public int ServiceId {get;set;} public Service Service {get;set;} = null!; public int MasterId {get;set;} public Master Master {get;set;} = null!; public DateTime StartAt {get;set;} public string Status {get;set;} = ""; }
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options) {
  public DbSet<Client> Clients => Set<Client>(); public DbSet<Service> Services => Set<Service>(); public DbSet<Master> Masters => Set<Master>(); public DbSet<Appointment> Appointments => Set<Appointment>();
  protected override void OnModelCreating(ModelBuilder b) {

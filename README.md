@@ -1,8 +1,7 @@
-# Система записи на услуги — ASP.NET Core Web API
+# ПЗ 18: контроллеры API
 
-Проект использует SQL Server LocalDB, ASP.NET Core 8 и EF Core. Подключение указано в appsettings.json. При запуске автоматически создаётся база PZ17_Api_20261220_2110 и применяется миграция. Тестовые данные заданы через HasData.
+Продолжение проекта записи на услуги. ASP.NET Core 8, Entity Framework Core и SQL Server LocalDB.
 
-Откройте ServiceApiSqlServer.csproj в Visual Studio и запустите профиль ServiceApiSqlServer. В SSMS подключитесь к (localdb)\MSSQLLocalDB через проверку подлинности Windows.
+Откройте ServiceApiSqlServer.sln в Visual Studio и запустите ServiceApiPZ18. Swagger: http://localhost:5098/swagger. Используется база из ПЗ 17, настройки в appsettings.json. Для пустой базы примените миграцию из папки Migrations командой `dotnet ef database update`.
 
-Маршруты: /api/clients, /api/services, /api/masters, /api/appointments.
-
+Ресурсы: clients, services, masters, appointments. Для каждого доступны GET, GET по ID, POST, PUT, DELETE. Удаление связанных записей возвращает 409.
